@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Splitter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>💰 Expense Splitter</h1>
+      <div class="buttons">
+        <button id="sample">Add Sample Data</button>
+        <button id="clear">Clear All</button>
+        <button id="export">Export CSV</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="members">
+        <h2>👥 Members</h2>
+        <div class="input-row">
+          <input id="memberName" type="text" placeholder="Enter member name" />
+          <button id="addMember">Add</button>
+        </div>
+        <ul id="memberList"></ul>
+      </section>
+
+      <section class="expenses">
+        <h2>🧾 Expenses</h2>
+        <button id="showExpenseForm">Add New Expense</button>
+
+        <form id="expenseForm" class="hidden">
+          <input id="expenseTitle" type="text" placeholder="Expense title" />
+          <input id="expenseAmount" type="number" placeholder="Amount" />
+          <select id="expensePaidBy"></select>
+          <select id="splitType">
+            <option value="equal">Equal Split</option>
+            <option value="custom">Custom Split</option>
+          </select>
+          <div id="customShares" class="hidden"></div>
+          <div class="form-buttons">
+            <button type="submit">Add Expense</button>
+            <button type="button" id="cancelExpense">Cancel</button>
+          </div>
+        </form>
+
+        <ul id="expenseList"></ul>
+      </section>
+
+      <section class="ledger">
+        <h2>💵 Ledger Summary</h2>
+        <div id="balances"></div>
+        <div id="settlements"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
